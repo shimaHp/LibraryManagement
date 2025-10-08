@@ -14,6 +14,7 @@ namespace LibraryManagement.Controllers.Tests
         //public void Add_ShouldIncreaseCount_WhenNewBookAdded()
 
         [Fact]
+       
         public async Task GetById_ShouldReturnOk_WhenBookExists()
         {
             // Arrange
@@ -31,10 +32,11 @@ namespace LibraryManagement.Controllers.Tests
             var controller = new BookController(mockService.Object);
 
             // Act
-            var result = await controller.GetByIdAsync(1);
+            var actionResult = await controller.GetByIdAsync(1);
 
-            // Assert
-            var okResult = Assert.IsType<OkObjectResult>(result);
+            // Extract the actual result from ActionResult<BookDto>
+            var okResult = Assert.IsType<OkObjectResult>(actionResult.Result);
+
             var returnedBook = Assert.IsType<BookDto>(okResult.Value);
             Assert.Equal("Clean Code", returnedBook.Title);
         }

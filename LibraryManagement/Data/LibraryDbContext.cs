@@ -13,7 +13,7 @@ namespace LibraryManagement.Data
 
         public DbSet<Book> Books { get; set; }
         public DbSet<Borrower> Borrowers { get; set; }
-        public DbSet<Borrowing> Borrowingers { get; set; }
+        public DbSet<Borrowing> Borrowings { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

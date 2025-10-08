@@ -22,5 +22,7 @@ namespace LibraryManagement.DTOs.Book
 
         [Range(1, int.MaxValue, ErrorMessage = "Total copies must be at least 1")]
         public int TotalCopies { get; set; }
+        [Range(0, int.MaxValue)]
+        public int AvailableCopies { get; set; }
     }
 }

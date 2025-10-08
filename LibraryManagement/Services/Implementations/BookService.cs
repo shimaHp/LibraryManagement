@@ -17,6 +17,8 @@ namespace LibraryManagement.Services.Implementations
 
         public async Task<BookDto> CreateAsync(CreateBookDto createDto)
         {
+            if (string.IsNullOrWhiteSpace(createDto.Title))
+                return null;
             // 1️⃣ Check for existing ISBN
             var exists = await _dbContext.Books
                 .AnyAsync(b => b.ISBN == createDto.ISBN);

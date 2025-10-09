@@ -24,7 +24,7 @@ namespace LibraryManagement.Services.Implementations
                 .AnyAsync(b => b.ISBN == createDto.ISBN);
 
             if (exists)
-                return null; // or throw a ValidationException, depending on your style
+                return null; 
 
 
             var book = new Book()
@@ -36,10 +36,10 @@ namespace LibraryManagement.Services.Implementations
                 Title = createDto.Title,
             };
          
-            //  Add to the database
+           
             await _dbContext.Books.AddAsync(book);
 
-            // 3 Save changes
+     
             await _dbContext.SaveChangesAsync();
 
             //  Map back to a response DTO

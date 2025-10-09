@@ -1,6 +1,7 @@
 ﻿using LibraryManagement.DTOs.Book;
 using LibraryManagement.Services.Implementations;
 using LibraryManagement.Services.Interfaces;
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 
 namespace LibraryManagement.Controllers
@@ -19,42 +20,42 @@ namespace LibraryManagement.Controllers
         [HttpGet]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public async Task<ActionResult<IEnumerable<BookDto>>> GetAsync()
+        public async Task<ActionResult<IEnumerable<BookDto>>> GetAll()
         {
 
             var books = await _bookService.GetAllAsync();
             if (!books.Any())
-                return NotFound("No books found.");
+                return NotFound();
             return Ok(books);
          
         }
         [HttpGet("{id}")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public async Task<ActionResult<BookDto>> GetByIdAsync(int id)
+        public async Task<ActionResult<BookDto>> GetById(int id)
         {
             var book=await _bookService.GetByIdAsync(id);
-            if(book == null) return NotFound($"Book with Id :{id} not found.");
+            if(book == null) return NotFound();
             return Ok(book);
 
         }
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<ActionResult<BookDto>> CreateAsync(CreateBookDto createBookDto)
+        public async Task<ActionResult<BookDto>> Create(CreateBookDto createBookDto)
         {
-            
-            var book =await _bookService.CreateAsync(createBookDto);
-            if (book == null) return NotFound();
-            return Ok(book);
+            var created = await _bookService.CreateAsync(createBookDto);
 
+            if (created == null)
+                return BadRequest();
 
+            return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
         }
 
         [HttpPut]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<ActionResult<BookDto>> UpdateAsynce(int id,CreateBookDto createBookDto)
+        public async Task<ActionResult<BookDto>> Update(int id,CreateBookDto createBookDto)
         {
             var book = await _bookService.UpdateAsync(id, createBookDto);
             if (book == null) return NotFound();

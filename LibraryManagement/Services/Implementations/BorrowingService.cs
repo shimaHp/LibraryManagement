@@ -75,9 +75,6 @@ namespace LibraryManagement.Services.Implementations
                 .OrderByDescending(b=>b.BorrowDate)
                 .ToListAsync();
             return borrowings.Select(MapToDto);
-
-
-        
         }
 
         public async Task<IEnumerable<BorrowingDto>> GetOverdueBorrowingsAsync()

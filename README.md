@@ -54,3 +54,38 @@ A RESTful API for managing library books and borrowers, built with ASP.NET Core 
 ```bash
 git clone https://github.com/shimaHp/library-management-api.git
 cd library-management-api
+
+2.Update connection string in appsettings.json
+
+json"ConnectionStrings": {
+  "DefaultConnection": "Server=localhost;Database=LibraryDb;Trusted_Connection=True;TrustServerCertificate=True;"
+}
+
+Run migrations
+
+bashdotnet ef database update
+
+Run the application
+
+bashdotnet run
+
+
+📚 What I Learned
+
+Entity Framework Core relationships (One-to-Many)
+RESTful API design and HTTP status codes
+Data validation with Data Annotations
+Business logic implementation (borrowing rules)
+Database migrations and seeding
+
+
+🎓 Project Context
+This project is part of my preparation for junior .NET developer positions. It demonstrates:
+
+Clean code organization (Controllers, Services, Models, DTOs)
+Proper separation of concerns
+Database design with relationships
+Business rule implementation
+📧 Contact
+Shima Hosseini - Shimahp0@gmail.com
+LinkedIn: www.linkedin.com/in/shima-hosseini-54b31629a
